@@ -5,43 +5,61 @@
 }
 
 :root {
-  --bg: #080808;
-  --bg-card: #111111;
-  --bg-input: #1a1a1a;
-  --border: #2a2a2a;
-  --border-focus: #e63946;
-  --text: #f0f0f0;
-  --text-muted: #666;
-  --text-dim: #999;
-  --accent: #e63946;
-  --accent-hover: #c1121f;
+  --blue-start: #0055FF;
+  --blue-end: #0033AA;
+  --blue-dark: #001188;
+  --white: #ffffff;
+  --white-90: rgba(255,255,255,0.90);
+  --white-15: rgba(255,255,255,0.15);
+  --white-10: rgba(255,255,255,0.10);
+  --white-06: rgba(255,255,255,0.06);
   --alta: #e63946;
   --media: #f4a261;
-  --bassa: #4cc9f0;
-  --green: #06d6a0;
+  --bassa: #64748b;
+  --green: #10b981;
   --font: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
 }
 
-body {
-  background: var(--bg);
-  color: var(--text);
-  font-family: var(--font);
+html, body {
   min-height: 100vh;
-  -webkit-font-smoothing: antialiased;
 }
 
-::-webkit-scrollbar {
-  width: 6px;
-  height: 6px;
+body {
+  background: linear-gradient(135deg, var(--blue-start) 0%, var(--blue-end) 100%);
+  color: var(--white);
+  font-family: var(--font);
+  -webkit-font-smoothing: antialiased;
+  background-attachment: fixed;
 }
-::-webkit-scrollbar-track { background: var(--bg); }
-::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
-::-webkit-scrollbar-thumb:hover { background: #444; }
+
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: rgba(0,0,0,0.1); }
+::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.2); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: rgba(255,255,255,0.35); }
 
 @keyframes spin {
   to { transform: rotate(360deg); }
 }
+
 @keyframes pulse {
   0%, 100% { opacity: 1; }
-  50% { opacity: 0.3; }
+  50% { opacity: 0.4; }
+}
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(18px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+.fade-in-up {
+  animation: fadeInUp 0.45s ease both;
+}
+
+.fade-in {
+  animation: fadeIn 0.3s ease both;
 }
